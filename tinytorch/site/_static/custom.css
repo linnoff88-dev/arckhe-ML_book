@@ -183,8 +183,8 @@ nav.bd-links a[href="intro.html"],
        ======================================== */
     /* Primary Accent - Amber/Fire Theme */
     --tt-accent: #D4740C;            /* Brand amber */
-    --tt-accent-light: #f59e0b;      /* Lighter amber */
-    --tt-accent-lighter: #fbbf24;    /* Golden amber */
+    --tt-accent-light: #6C67BD;      /* Lighter amber */
+    --tt-accent-lighter: #AA85B1;    /* Golden amber */
 
     /* Fire Gradient (Tagline) */
     --tt-fire-red: #E74C3C;
@@ -385,13 +385,13 @@ pre.mermaid {
     align-items: center;
     font-size: 1.2rem;
     font-weight: 600;
-    color: #f59e0b;
+    color: #6C67BD;
     text-decoration: none;
     letter-spacing: -0.01em;
 }
 
 .tinytorch-bar-brand:hover {
-    color: #fbbf24;
+    color: #AA85B1;
 }
 
 .tinytorch-bar-brand .brand-fire {
@@ -401,7 +401,7 @@ pre.mermaid {
 .tinytorch-bar-badge {
     font-size: 0.75rem;
     font-weight: 600;
-    color: #fbbf24;
+    color: #AA85B1;
     background: rgba(251, 191, 36, 0.12);
     padding: 0.3rem 0.75rem;
     border-radius: 4px;
@@ -632,7 +632,7 @@ a.navbar-brand,
 .bd-sidebar .navbar-brand,
 .sidebar-brand-container a,
 .navbar-header-items__start a.navbar-brand {
-    color: #fbbf24 !important;  /* Golden amber - fire theme */
+    color: #AA85B1 !important;  /* Golden amber - fire theme */
     text-decoration: none !important;
     font-weight: 600 !important;
     letter-spacing: -0.01em !important;
@@ -654,7 +654,7 @@ html[data-theme="dark"] .navbar-brand .site-logo,
 html[data-theme="dark"] a.navbar-brand,
 html[data-theme="dark"] .bd-header .navbar-brand,
 html[data-theme="dark"] .sidebar-brand-container a {
-    color: #fbbf24 !important;
+    color: #AA85B1 !important;
 }
 
 html[data-theme="dark"] .navbar-brand-box .site-logo:hover,

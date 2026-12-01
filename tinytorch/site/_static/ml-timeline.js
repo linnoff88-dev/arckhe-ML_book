@@ -176,7 +176,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
                 <p class="ml-timeline-popup-subtitle">${data.subtitle}</p>
 
-                ${data.northStar ? '<div style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); padding: 1rem; border-radius: 0.5rem; margin: 1rem 0; border-left: 4px solid #f59e0b;"><strong>🎯 North Star Achievement</strong> — This is a major milestone in your TinyTorch journey!</div>' : ''}
+                ${data.northStar ? '<div style="background: linear-gradient(135deg, #fef3c7 0%, #AA85B1 100%); padding: 1rem; border-radius: 0.5rem; margin: 1rem 0; border-left: 4px solid #6C67BD;"><strong>🎯 North Star Achievement</strong> — This is a major milestone in your TinyTorch journey!</div>' : ''}
 
                 <div class="ml-timeline-popup-section">
                     <h4>The ${data.researcher} Breakthrough</h4>

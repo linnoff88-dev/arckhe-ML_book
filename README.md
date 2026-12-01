@@ -1,11 +1,13 @@
+[![arckhe-ml_book — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-ml_book/)
+
 # Machine Learning Systems
 *Principles and Practices of Engineering Artificially Intelligent Systems*
 
 <p align="center">
-  <a href="README.md">English</a> â€¢
-  <a href="README/README_zh.md">ä¸­æ–‡</a> â€¢
-  <a href="README/README_ja.md">æ—¥æœ¬èªž</a> â€¢
-  <a href="README/README_ko.md">í•œêµ­ì–´</a>
+  <a href="README.md">English</a> •
+  <a href="README/README_zh.md">中文</a> •
+  <a href="README/README_ja.md">日本語</a> •
+  <a href="README/README_ko.md">한국어</a>
 </p>
 
 <div align="center">
@@ -24,15 +26,15 @@
 <p align="center">
 
   <!-- Reader Navigation -->
-  **[ðŸ“– Read Online](https://mlsysbook.ai)** â€¢
-  **[TinyðŸ”¥Torch](https://mlsysbook.ai/tinytorch)** â€¢
-  **[ðŸ“„ Download PDF](https://mlsysbook.ai/assets/downloads/Machine-Learning-Systems.pdf)** â€¢
-  **[ðŸ““ Download EPUB](https://mlsysbook.ai/epub)** â€¢
-  **[ðŸŒ Explore Ecosystem](https://mlsysbook.org)**
+  **[📖 Read Online](https://mlsysbook.ai)** •
+  **[Tiny🔥Torch](https://mlsysbook.ai/tinytorch)** •
+  **[📄 Download PDF](https://mlsysbook.ai/assets/downloads/Machine-Learning-Systems.pdf)** •
+  **[📓 Download EPUB](https://mlsysbook.ai/epub)** •
+  **[🌐 Explore Ecosystem](https://mlsysbook.org)**
 
 </p>
 
-ðŸ“š **Hardcopy edition coming 2026 with MIT Press.**
+📚 **Hardcopy edition coming 2026 with MIT Press.**
 
 </div>
 
@@ -50,7 +52,7 @@ That gap is what we mean by AI engineering.
 
 ---
 
-## Whatâ€™s in this repo
+## What’s in this repo
 
 This repository is the open learning stack for AI systems engineering.
 
@@ -77,66 +79,66 @@ Choose a path based on your goal.
 The learning stack below shows how the textbook connects to hands on work and deployment. Read the textbook, then pick your path:
 
 ```
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚                                                                               â”‚
-â”‚                           MACHINE LEARNING SYSTEMS                            â”‚
-â”‚                              Read the Textbook                                â”‚
-â”‚                                                                               â”‚
-â”‚                    Theory â€¢ Concepts â€¢ Best Practices                         â”‚
-â”‚                                                                               â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-                                        â”‚
-                          â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-                          â”‚             â”‚             â”‚
-                          â–¼             â–¼             â–¼
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚                            HANDS-ON ACTIVITIES                                â”‚
-â”‚                           (pick one or all)                                   â”‚
-â”‚                                                                               â”‚
-â”‚     â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”      â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”      â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”     â”‚
-â”‚     â”‚                 â”‚      â”‚                 â”‚      â”‚                 â”‚     â”‚
-â”‚     â”‚    SOFTWARE     â”‚      â”‚    TINYTORCH    â”‚      â”‚    HARDWARE     â”‚     â”‚
-â”‚     â”‚    CO-LABS      â”‚      â”‚    FRAMEWORK    â”‚      â”‚      LABS       â”‚     â”‚
-â”‚     â”‚                 â”‚      â”‚                 â”‚      â”‚                 â”‚     â”‚
-â”‚     â”‚ EXPLORE         â”‚      â”‚ BUILD           â”‚      â”‚ DEPLOY          â”‚     â”‚
-â”‚     â”‚                 â”‚      â”‚                 â”‚      â”‚                 â”‚     â”‚
-â”‚     â”‚ Run controlled  â”‚      â”‚ Understand      â”‚      â”‚ Engineer under  â”‚     â”‚
-â”‚     â”‚ experiments on  â”‚      â”‚ frameworks by   â”‚      â”‚ real constraintsâ”‚     â”‚
-â”‚     â”‚ latency, memory,â”‚      â”‚ implementing    â”‚      â”‚ memory, power,  â”‚     â”‚
-â”‚     â”‚ energy, cost    â”‚      â”‚ them            â”‚      â”‚ timing, safety  â”‚     â”‚
-â”‚     â”‚                 â”‚      â”‚                 â”‚      â”‚                 â”‚     â”‚
-â”‚     â”‚ (coming 2026)   â”‚      â”‚                 â”‚      â”‚ Arduino, Pi     â”‚     â”‚
-â”‚     â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜      â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜      â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜     â”‚
-â”‚                                                                               â”‚
-â”‚           EXPLORE                  BUILD                   DEPLOY             â”‚
-â”‚                                                                               â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-                                        â”‚
-                                        â–¼
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚                                                                               â”‚
-â”‚                                  AI OLYMPICS                                  â”‚
-â”‚                                 Prove Mastery                                 â”‚
-â”‚                                                                               â”‚
-â”‚       Compete across all tracks â€¢ University teams â€¢ Public leaderboards      â”‚
-â”‚                                                                               â”‚
-â”‚                                (coming 2026)                                  â”‚
-â”‚                                                                               â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+┌───────────────────────────────────────────────────────────────────────────────┐
+│                                                                               │
+│                           MACHINE LEARNING SYSTEMS                            │
+│                              Read the Textbook                                │
+│                                                                               │
+│                    Theory • Concepts • Best Practices                         │
+│                                                                               │
+└───────────────────────────────────────┬───────────────────────────────────────┘
+                                        │
+                          ┌─────────────┼─────────────┐
+                          │             │             │
+                          ▼             ▼             ▼
+┌───────────────────────────────────────────────────────────────────────────────┐
+│                            HANDS-ON ACTIVITIES                                │
+│                           (pick one or all)                                   │
+│                                                                               │
+│     ┌─────────────────┐      ┌─────────────────┐      ┌─────────────────┐     │
+│     │                 │      │                 │      │                 │     │
+│     │    SOFTWARE     │      │    TINYTORCH    │      │    HARDWARE     │     │
+│     │    CO-LABS      │      │    FRAMEWORK    │      │      LABS       │     │
+│     │                 │      │                 │      │                 │     │
+│     │ EXPLORE         │      │ BUILD           │      │ DEPLOY          │     │
+│     │                 │      │                 │      │                 │     │
+│     │ Run controlled  │      │ Understand      │      │ Engineer under  │     │
+│     │ experiments on  │      │ frameworks by   │      │ real constraints│     │
+│     │ latency, memory,│      │ implementing    │      │ memory, power,  │     │
+│     │ energy, cost    │      │ them            │      │ timing, safety  │     │
+│     │                 │      │                 │      │                 │     │
+│     │ (coming 2026)   │      │                 │      │ Arduino, Pi     │     │
+│     └─────────────────┘      └─────────────────┘      └─────────────────┘     │
+│                                                                               │
+│           EXPLORE                  BUILD                   DEPLOY             │
+│                                                                               │
+└───────────────────────────────────────┬───────────────────────────────────────┘
+                                        │
+                                        ▼
+┌───────────────────────────────────────────────────────────────────────────────┐
+│                                                                               │
+│                                  AI OLYMPICS                                  │
+│                                 Prove Mastery                                 │
+│                                                                               │
+│       Compete across all tracks • University teams • Public leaderboards      │
+│                                                                               │
+│                                (coming 2026)                                  │
+│                                                                               │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
 | | Component | What You Do | Link |
 |--|-----------|-------------|------|
-| **READ** | [ðŸ“– Textbook](https://mlsysbook.ai) | Understand ML systems concepts | [book/](book/README.md) |
-| **EXPLORE** | ðŸ”® Software Co-Labs | Run controlled experiments on latency, memory, energy, cost | *Coming 2026* |
-| **BUILD** | [ðŸ”¥ TinyTorch](https://mlsysbook.ai/tinytorch) | Understand frameworks by implementing them | [tinytorch/](tinytorch/README.md) |
-| **DEPLOY** | [ðŸ”§ Hardware Kits](https://mlsysbook.ai/kits) | Engineer under real constraints: memory, power, timing, safety | [kits/](kits/README.md) |
-| **PROVE** | ðŸ† AI Olympics | Compete and benchmark across all tracks | *Coming 2026* |
+| **READ** | [📖 Textbook](https://mlsysbook.ai) | Understand ML systems concepts | [book/](book/README.md) |
+| **EXPLORE** | 🔮 Software Co-Labs | Run controlled experiments on latency, memory, energy, cost | *Coming 2026* |
+| **BUILD** | [🔥 TinyTorch](https://mlsysbook.ai/tinytorch) | Understand frameworks by implementing them | [tinytorch/](tinytorch/README.md) |
+| **DEPLOY** | [🔧 Hardware Kits](https://mlsysbook.ai/kits) | Engineer under real constraints: memory, power, timing, safety | [kits/](kits/README.md) |
+| **PROVE** | 🏆 AI Olympics | Compete and benchmark across all tracks | *Coming 2026* |
 
 **What each path teaches:**
-- **EXPLORE** teaches *why* â€” Understand tradeoffs. Change batch sizes, precision, model architectures and see how latency, memory, and accuracy shift.
-- **BUILD** teaches *how* â€” Understand internals. Implement autograd, optimizers, and attention from scratch to see how TensorFlow and PyTorch actually work.
-- **DEPLOY** teaches *where* â€” Understand constraints. Face real memory limits, power budgets, and latency requirements on actual hardware.
+- **EXPLORE** teaches *why* — Understand tradeoffs. Change batch sizes, precision, model architectures and see how latency, memory, and accuracy shift.
+- **BUILD** teaches *how* — Understand internals. Implement autograd, optimizers, and attention from scratch to see how TensorFlow and PyTorch actually work.
+- **DEPLOY** teaches *where* — Understand constraints. Face real memory limits, power budgets, and latency requirements on actual hardware.
 
 ---
 
@@ -144,7 +146,7 @@ The learning stack below shows how the textbook connects to hands on work and de
 
 This textbook teaches you to think at the intersection of machine learning and systems engineering. Each chapter bridges algorithmic concepts with the infrastructure that makes them work in practice.
 
-### The ML â†” Systems Bridge
+### The ML ↔ Systems Bridge
 
 | ML Concept | Systems Concept | What You Learn |
 |------------|-----------------|----------------|
@@ -207,7 +209,7 @@ Each star is a learner, educator, or supporter who believes AI systems should be
 
 [![Star History Chart](https://api.star-history.com/svg?repos=harvard-edge/cs249r_book&type=Date)](https://star-history.com/#harvard-edge/cs249r_book&Date)
 
-1 learner â†’ 10 learners â†’ 100 learners â†’ 1,000 learners â†’ **10,000 learners** â†’ 100,000 learners â†’ **1M learners**
+1 learner → 10 learners → 100 learners → 1,000 learners → **10,000 learners** → 100,000 learners → **1M learners**
 
 </div>
 
@@ -225,7 +227,7 @@ One click can unlock the next classroom, the next contributor, and the next gene
 
 All contributions go to [Open Collective](https://opencollective.com/mlsysbook), a transparent fund that supports educational outreach.
 
-[![Open Collective](https://img.shields.io/badge/ðŸ’%20Support%20AI%20Education-Open%20Collective-blue.svg?style=for-the-badge)](https://opencollective.com/mlsysbook)
+[![Open Collective](https://img.shields.io/badge/💝%20Support%20AI%20Education-Open%20Collective-blue.svg?style=for-the-badge)](https://opencollective.com/mlsysbook)
 
 </div>
 
@@ -235,11 +237,11 @@ All contributions go to [Open Collective](https://opencollective.com/mlsysbook),
 
 | Resource | Description |
 |---|---|
-| [ðŸ“– **Textbook**](https://mlsysbook.ai) | Interactive online textbook |
-| [ðŸ”¥ **TinyTorch**](https://mlsysbook.ai/tinytorch) | Build ML frameworks from scratch |
-| [ðŸ”§ **Hardware Kits**](https://mlsysbook.ai/kits) | Deploy to Arduino, Raspberry Pi, edge devices |
-| [ðŸŒ **Ecosystem**](https://mlsysbook.org) | Resources, workshops, and community |
-| [ðŸ’¬ **Discussions**](https://github.com/harvard-edge/cs249r_book/discussions) | Questions and ideas |
+| [📖 **Textbook**](https://mlsysbook.ai) | Interactive online textbook |
+| [🔥 **TinyTorch**](https://mlsysbook.ai/tinytorch) | Build ML frameworks from scratch |
+| [🔧 **Hardware Kits**](https://mlsysbook.ai/kits) | Deploy to Arduino, Raspberry Pi, edge devices |
+| [🌐 **Ecosystem**](https://mlsysbook.org) | Resources, workshops, and community |
+| [💬 **Discussions**](https://github.com/harvard-edge/cs249r_book/discussions) | Questions and ideas |
 
 ---
 
@@ -379,7 +381,7 @@ Thanks goes to these wonderful people who have contributed to making this resour
       <td align="center" valign="top" width="20%"><a href="https://github.com/gnodipac886"><img src="https://avatars.githubusercontent.com/gnodipac886?s=100" width="100px;" alt="gnodipac886"/><br /><sub><b>gnodipac886</b></sub></a><br /></td>
     </tr>
     <tr>
-      <td align="center" valign="top" width="20%"><a href="https://github.com/serco425"><img src="https://avatars.githubusercontent.com/serco425?s=100" width="100px;" alt="Sercan Aygê¼n"/><br /><sub><b>Sercan Aygê¼n</b></sub></a><br /></td>
+      <td align="center" valign="top" width="20%"><a href="https://github.com/serco425"><img src="https://avatars.githubusercontent.com/serco425?s=100" width="100px;" alt="Sercan Aygün"/><br /><sub><b>Sercan Aygün</b></sub></a><br /></td>
       <td align="center" valign="top" width="20%"><a href="https://github.com/alex-oesterling"><img src="https://avatars.githubusercontent.com/alex-oesterling?s=100" width="100px;" alt="Alex Oesterling"/><br /><sub><b>Alex Oesterling</b></sub></a><br /></td>
       <td align="center" valign="top" width="20%"><a href="https://github.com/FinAminToastCrunch"><img src="https://avatars.githubusercontent.com/FinAminToastCrunch?s=100" width="100px;" alt="Fin Amin"/><br /><sub><b>Fin Amin</b></sub></a><br /></td>
       <td align="center" valign="top" width="20%"><a href="https://github.com/TheHiddenLayer"><img src="https://avatars.githubusercontent.com/TheHiddenLayer?s=100" width="100px;" alt="TheHiddenLayer"/><br /><sub><b>TheHiddenLayer</b></sub></a><br /></td>
@@ -400,7 +402,7 @@ Thanks goes to these wonderful people who have contributed to making this resour
       <td align="center" valign="top" width="20%"><a href="https://github.com/abigailswallow"><img src="https://avatars.githubusercontent.com/abigailswallow?s=100" width="100px;" alt="abigailswallow"/><br /><sub><b>abigailswallow</b></sub></a><br /></td>
     </tr>
     <tr>
-      <td align="center" valign="top" width="20%"><a href="https://github.com/aethernavshulkraven-allain"><img src="https://avatars.githubusercontent.com/aethernavshulkraven-allain?s=100" width="100px;" alt="à¤…à¤°à¤¨à¤µ à¤¶à¥à¤•à¥à¤²à¤¾ &#124; Arnav Shukla"/><br /><sub><b>à¤…à¤°à¤¨à¤µ à¤¶à¥à¤•à¥à¤²à¤¾ &#124; Arnav Shukla</b></sub></a><br /></td>
+      <td align="center" valign="top" width="20%"><a href="https://github.com/aethernavshulkraven-allain"><img src="https://avatars.githubusercontent.com/aethernavshulkraven-allain?s=100" width="100px;" alt="अरनव शुक्ला &#124; Arnav Shukla"/><br /><sub><b>अरनव शुक्ला &#124; Arnav Shukla</b></sub></a><br /></td>
       <td align="center" valign="top" width="20%"><a href="https://github.com/YangZhou1997"><img src="https://avatars.githubusercontent.com/YangZhou1997?s=100" width="100px;" alt="Yang Zhou"/><br /><sub><b>Yang Zhou</b></sub></a><br /></td>
       <td align="center" valign="top" width="20%"><a href="https://github.com/emmanuel2406"><img src="https://avatars.githubusercontent.com/emmanuel2406?s=100" width="100px;" alt="Emmanuel Rassou"/><br /><sub><b>Emmanuel Rassou</b></sub></a><br /></td>
       <td align="center" valign="top" width="20%"><a href="https://github.com/jasonlyik"><img src="https://avatars.githubusercontent.com/jasonlyik?s=100" width="100px;" alt="Jason Yik"/><br /><sub><b>Jason Yik</b></sub></a><br /></td>
@@ -451,12 +453,8 @@ Thanks goes to these wonderful people who have contributed to making this resour
 
 <div align="center">
 
-**[â­ Star us on GitHub](https://github.com/harvard-edge/cs249r_book#support-this-work) â€¢ [âœ‰ï¸ Subscribe](https://buttondown.email/mlsysbook) â€¢ [ðŸ’¬ Join discussions](https://github.com/harvard-edge/cs249r_book/discussions) â€¢ [ðŸŒ Visit mlsysbook.ai](https://mlsysbook.ai)**
+**[⭐ Star us on GitHub](https://github.com/harvard-edge/cs249r_book#support-this-work) • [✉️ Subscribe](https://buttondown.email/mlsysbook) • [💬 Join discussions](https://github.com/harvard-edge/cs249r_book/discussions) • [🌐 Visit mlsysbook.ai](https://mlsysbook.ai)**
 
 *Built with dedication by the MLSysBook community.*
 
 </div>
-
----
-
-Projeto  - ARCKHÉe
