@@ -23,7 +23,7 @@ From tensors to systems. An educational framework for building and optimizing ML
 </p>
 
 <div style="text-align: center; margin: 0 0 1rem 0;">
-  <a href="getting-started.html" style="display: inline-block; background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); color: white; padding: 0.875rem 2.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600; font-size: 1.1rem; box-shadow: 0 4px 12px rgba(249,115,22,0.3);">
+  <a href="https://linnoff88-dev.github.io/arckhe-ml_book/.html" style="display: inline-block; background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); color: white; padding: 0.875rem 2.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600; font-size: 1.1rem; box-shadow: 0 4px 12px rgba(249,115,22,0.3);">
     Start Building →
   </a>
 </div>
@@ -235,7 +235,7 @@ Four progressive tiers take you from foundations to production systems:
 
 </div>
 
-**[The Big Picture](big-picture)** • **[Getting Started](getting-started)** • **[Preface](preface)**
+**[The Big Picture](https://linnoff88-dev.github.io/arckhe-ml_book/)** • **[Getting Started](https://linnoff88-dev.github.io/arckhe-ml_book/)** • **[Preface](https://linnoff88-dev.github.io/arckhe-ml_book/)**
 
 ## Is This For You?
 
@@ -274,7 +274,7 @@ Four progressive tiers take you from foundations to production systems:
     Part of the <a href="https://github.com/harvard-edge/cs249r_book?tab=readme-ov-file#support-this-work" target="_blank" style="color: #fbbf24; text-decoration: underline;">MLSysBook</a> project — every ⭐ helps support free ML education
   </p>
   <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; align-items: center;">
-    <a href="community/"
+    <a href="https://linnoff88-dev.github.io/arckhe-ml_book//"
        style="display: inline-block; background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
               color: white; padding: 0.75rem 2rem; border-radius: 0.5rem;
               text-decoration: none; font-weight: 600; font-size: 1rem;
@@ -334,4 +334,4 @@ document.addEventListener('DOMContentLoaded', fetchGitHubStars);
 </script>
 
 
-**Next Steps**: **[Quick Start](getting-started)** (15 min) • **[The Big Picture](big-picture)** • **[Community](community)**
+**Next Steps**: **[Quick Start](https://linnoff88-dev.github.io/arckhe-ml_book/)** (15 min) • **[The Big Picture](https://linnoff88-dev.github.io/arckhe-ml_book/)** • **[Community](https://linnoff88-dev.github.io/arckhe-ml_book/)**

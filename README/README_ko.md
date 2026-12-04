@@ -15,7 +15,7 @@
   [![Book](https://img.shields.io/github/actions/workflow/status/harvard-edge/cs249r_book/book-validate-dev.yml?branch=dev&label=Book&logo=githubactions&cacheSeconds=300)](https://github.com/harvard-edge/cs249r_book/actions/workflows/book-validate-dev.yml)
   [![TinyTorch](https://img.shields.io/github/actions/workflow/status/harvard-edge/cs249r_book/tinytorch-ci.yml?branch=dev&label=TinyTorch&logo=python&cacheSeconds=300)](https://github.com/harvard-edge/cs249r_book/actions/workflows/tinytorch-ci.yml)
   ![Updated](https://img.shields.io/github/last-commit/harvard-edge/cs249r_book/dev?label=Updated&logo=git&cacheSeconds=300)
-  [![License](https://img.shields.io/badge/License-CC--BY--NC--ND%204.0-blue.svg)](https://github.com/harvard-edge/cs249r_book/blob/dev/LICENSE.md)
+  [![License](https://img.shields.io/badge/License-CC--BY--NC--ND%204.0-blue.svg)](https://github.com/harvard-edge/cs249r_book/blob/dev/https://linnoff88-dev.github.io/arckhe-ml_book/)
   [![Cite](https://img.shields.io/badge/Cite-IEEE%202024-blue?logo=ieee)](#-citation--license)
   [![Fund Us](https://img.shields.io/badge/Fund%20Us-Open%20Collective-blue.svg?logo=open-collective)](https://opencollective.com/mlsysbook)
 
@@ -127,10 +127,10 @@
 
 |   | Component | What You Do | Link |
 |---|-----------|-------------|------|
-| **READ** | [📖 텍스트북](https://mlsysbook.ai) | ML 시스템 개념 이해 | [book/](book/README.md) |
+| **READ** | [📖 텍스트북](https://mlsysbook.ai) | ML 시스템 개념 이해 | [book/](https://linnoff88-dev.github.io/arckhe-ml_book/) |
 | **EXPLORE** | 🔮 Software Co‑Labs | 레이턴시·메모리·에너지·비용 실험 | *Coming 2026* |
-| **BUILD** | [🔥 TinyTorch](https://mlsysbook.ai/tinytorch) | 프레임워크 구현을 직접 경험 | [tinytorch/](tinytorch/README.md) |
-| **DEPLOY** | [🔧 Hardware Kits](https://mlsysbook.ai/kits) | 메모리·전력·시간·안전 제약 하드웨어 엔지니어링 | [kits/](kits/README.md) |
+| **BUILD** | [🔥 TinyTorch](https://mlsysbook.ai/tinytorch) | 프레임워크 구현을 직접 경험 | [tinytorch/](https://linnoff88-dev.github.io/arckhe-ml_book/) |
+| **DEPLOY** | [🔧 Hardware Kits](https://mlsysbook.ai/kits) | 메모리·전력·시간·안전 제약 하드웨어 엔지니어링 | [kits/](https://linnoff88-dev.github.io/arckhe-ml_book/) |
 | **PROVE** | 🏆 AI Olympics | 모든 트랙에서 경쟁·벤치마크 | *Coming 2026* |
 
 **각 경로가 가르치는 내용:**
@@ -249,9 +249,9 @@ All contributions go to [Open Collective](https://opencollective.com/mlsysbook),
 
 | I want to… | Go here |
 |--------------|---------|
-| 오타 수정·챕터 개선 | [book/docs/CONTRIBUTING.md](book/docs/CONTRIBUTING.md) |
-| TinyTorch 모듈 추가·버그 수정 | [tinytorch/CONTRIBUTING.md](tinytorch/CONTRIBUTING.md) |
-| 하드웨어 실험 개선 | [kits/README.md](kits/README.md) |
+| 오타 수정·챕터 개선 | [https://linnoff88-dev.github.io/arckhe-ml_book/](https://linnoff88-dev.github.io/arckhe-ml_book/) |
+| TinyTorch 모듈 추가·버그 수정 | [https://linnoff88-dev.github.io/arckhe-ml_book/](https://linnoff88-dev.github.io/arckhe-ml_book/) |
+| 하드웨어 실험 개선 | [https://linnoff88-dev.github.io/arckhe-ml_book/](https://linnoff88-dev.github.io/arckhe-ml_book/) |
 | 이슈 보고 | [GitHub Issues](https://github.com/harvard-edge/cs249r_book/issues) |
 | 질문하기 | [GitHub Discussions](https://github.com/harvard-edge/cs249r_book/discussions) |
 
@@ -278,8 +278,8 @@ All contributions go to [Open Collective](https://opencollective.com/mlsysbook),
 
 | Component | License | What It Means |
 |-----------|---------|---------------|
-| **Book content** | [CC BY‑NC‑ND 4.0](LICENSE.md) | 출처 표시·비상업·변경 금지 조건으로 자유 배포 |
-| **TinyTorch code** | [Apache 2.0](tinytorch/LICENSE) | 자유 사용·수정·배포·특허 보호 포함 |
+| **Book content** | [CC BY‑NC‑ND 4.0](https://linnoff88-dev.github.io/arckhe-ml_book/) | 출처 표시·비상업·변경 금지 조건으로 자유 배포 |
+| **TinyTorch code** | [Apache 2.0](https://linnoff88-dev.github.io/arckhe-ml_book/) | 자유 사용·수정·배포·특허 보호 포함 |
 
 텍스트북 내용(챕터·그림·설명)은 교육 자료이며, 출처 표시와 비상업적 사용을 전제로 자유롭게 공유됩니다. 소프트웨어 프레임워크는 누구나 사용·수정·통합할 수 있도록 설계된 도구입니다.
 

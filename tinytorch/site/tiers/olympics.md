@@ -10,7 +10,7 @@
 
 The Torch Olympics is TinyTorch's **capstone experience**. You've built an ML framework from scratch. Soon, you'll put it to the test.
 
-We're designing a systems engineering competition where your design choices, optimization strategies, and implementation quality will be measured against other students on a public leaderboard.
+We're designing a systems engineering competition where your design choices, https://linnoff88-dev.github.io/arckhe-ml_book/ strategies, and implementation quality will be measured against other students on a public leaderboard.
 
 
 ## What We're Thinking
@@ -19,7 +19,7 @@ We're designing a systems engineering competition where your design choices, opt
 |-------|---------------|
 | **Vision** | Highest accuracy on image classification using your Conv2d |
 | **Language** | Best text generation quality using your transformer |
-| **Speed** | Fastest inference throughput using your optimizations |
+| **Speed** | Fastest inference throughput using your https://linnoff88-dev.github.io/arckhe-ml_book/s |
 | **Compression** | Smallest model that still performs well |
 
 Details are still being finalized. But the core idea: compete using the framework *you* built, not someone else's.
@@ -36,8 +36,8 @@ We'll announce competition details, share early access, and answer questions the
 
 Make sure you're ready by completing all 19 modules:
 
-- **[Foundation Tier](foundation)** — Modules 01-08
-- **[Architecture Tier](architecture)** — Modules 09-13
-- **[Optimization Tier](optimization)** — Modules 14-19
+- **[Foundation Tier](https://linnoff88-dev.github.io/arckhe-ml_book/)** — Modules 01-08
+- **[Architecture Tier](https://linnoff88-dev.github.io/arckhe-ml_book/)** — Modules 09-13
+- **[Optimization Tier](https://linnoff88-dev.github.io/arckhe-ml_book/)** — Modules 14-19
 
-**[← Back to Home](../intro)**
+**[← Back to Home](https://linnoff88-dev.github.io/arckhe-ml_book/)**

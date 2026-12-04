@@ -52,7 +52,7 @@ To test the Dockerfile before building, you can use the provided PowerShell scri
 ```
 
 ## Workflow
-The container is built and pushed to the GitHub Container Registry via the [`.github/workflows/build-windows-container.yml`](../../.github/workflows/build-windows-container.yml) workflow.
+The container is built and pushed to the GitHub Container Registry via the [`.github/workflows/build-windows-container.yml`](https://linnoff88-dev.github.io/arckhe-ml_book/) workflow.
 This workflow is triggered manually or on a weekly schedule.
 
 ## Notes

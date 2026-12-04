@@ -5,7 +5,7 @@
 
 ## What You'll Learn
 
-The Foundation tier teaches you how to build a complete learning system from scratch. Starting with basic tensor operations, you'll construct the mathematical infrastructure that powers every modern ML framework—data loading, automatic differentiation, gradient-based optimization, and training loops.
+The Foundation tier teaches you how to build a complete learning system from scratch. Starting with basic tensor operations, you'll construct the mathematical infrastructure that powers every modern ML framework—data loading, automatic differentiation, gradient-based https://linnoff88-dev.github.io/arckhe-ml_book/, and training loops.
 
 **By the end of this tier, you'll understand:**
 - How tensors represent and transform data in neural networks
@@ -130,7 +130,7 @@ This order isn't arbitrary—it's the minimal dependency chain. You can't build 
 
 **What you'll build**: A DataLoader that supports batching, shuffling, and dataset iteration with proper memory management.
 
-**Systems focus**: Memory efficiency, batching strategies, I/O optimization
+**Systems focus**: Memory efficiency, batching strategies, I/O https://linnoff88-dev.github.io/arckhe-ml_book/
 
 
 ### 06. Autograd - The Gradient Revolution
@@ -232,9 +232,9 @@ tito module start 01_tensor
 
 **Or explore other tiers:**
 
-- **[ Architecture Tier](architecture)** (Modules 09-13): CNNs, transformers, attention
-- **[ Optimization Tier](optimization)** (Modules 14-19): Production-ready performance
-- **[ Torch Olympics](olympics)** (Module 20): Compete in ML systems challenges
+- **[ Architecture Tier](https://linnoff88-dev.github.io/arckhe-ml_book/)** (Modules 09-13): CNNs, transformers, attention
+- **[ Optimization Tier](https://linnoff88-dev.github.io/arckhe-ml_book/)** (Modules 14-19): Production-ready performance
+- **[ Torch Olympics](https://linnoff88-dev.github.io/arckhe-ml_book/)** (Module 20): Compete in ML systems challenges
 
 
-**[← Back to Home](../intro)** • **[Module Workflow](../tito/modules)**
+**[← Back to Home](https://linnoff88-dev.github.io/arckhe-ml_book/)** • **[Module Workflow](https://linnoff88-dev.github.io/arckhe-ml_book/)**

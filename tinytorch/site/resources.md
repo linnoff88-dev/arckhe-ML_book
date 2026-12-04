@@ -74,4 +74,4 @@
   *Custom operators and autograd functions*
 
 
-**Ready to start?** See the **[Quick Start](getting-started)** for a 15-minute hands-on introduction.
+**Ready to start?** See the **[Quick Start](https://linnoff88-dev.github.io/arckhe-ml_book/)** for a 15-minute hands-on introduction.

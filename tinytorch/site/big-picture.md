@@ -233,4 +233,4 @@ The journey from tensors to transformers starts with a single `import tinytorch`
 You don't need to be an expert to start. You just need to be curious and willing to struggle through hard problems. The framework will guide you—one module at a time.
 ```
 
-**Questions before starting?** Review the [Learning Philosophy](preface).
+**Questions before starting?** Review the [Learning Philosophy](https://linnoff88-dev.github.io/arckhe-ml_book/).

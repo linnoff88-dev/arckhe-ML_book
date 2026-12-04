@@ -15,7 +15,7 @@
   [![Book](https://img.shields.io/github/actions/workflow/status/harvard-edge/cs249r_book/book-validate-dev.yml?branch=dev&label=Book&logo=githubactions&cacheSeconds=300)](https://github.com/harvard-edge/cs249r_book/actions/workflows/book-validate-dev.yml)
   [![TinyTorch](https://img.shields.io/github/actions/workflow/status/harvard-edge/cs249r_book/tinytorch-ci.yml?branch=dev&label=TinyTorch&logo=python&cacheSeconds=300)](https://github.com/harvard-edge/cs249r_book/actions/workflows/tinytorch-ci.yml)
   ![Updated](https://img.shields.io/github/last-commit/harvard-edge/cs249r_book/dev?label=Updated&logo=git&cacheSeconds=300)
-  [![License](https://img.shields.io/badge/License-CC--BY--NC--ND%204.0-blue.svg)](https://github.com/harvard-edge/cs249r_book/blob/dev/LICENSE.md)
+  [![License](https://img.shields.io/badge/License-CC--BY--NC--ND%204.0-blue.svg)](https://github.com/harvard-edge/cs249r_book/blob/dev/https://linnoff88-dev.github.io/arckhe-ml_book/)
   [![Cite](https://img.shields.io/badge/Cite-IEEE%202024-blue?logo=ieee)](#-citation--license)
   [![Fund Us](https://img.shields.io/badge/Fund%20Us-Open%20Collective-blue.svg?logo=open-collective)](https://opencollective.com/mlsysbook)
 
@@ -127,10 +127,10 @@
 
 |   | Component | What You Do | Link |
 |---|-----------|-------------|------|
-| **READ** | [📖 教材](https://mlsysbook.ai) | 理解机器学习系统概念 | [book/](book/README.md) |
+| **READ** | [📖 教材](https://mlsysbook.ai) | 理解机器学习系统概念 | [book/](https://linnoff88-dev.github.io/arckhe-ml_book/) |
 | **EXPLORE** | 🔮 Software Co‑Labs | 进行延迟、内存、能耗、成本实验 | *Coming 2026* |
-| **BUILD** | [🔥 TinyTorch](https://mlsysbook.ai/tinytorch) | 亲手实现框架 | [tinytorch/](tinytorch/README.md) |
-| **DEPLOY** | [🔧 Hardware Kits](https://mlsysbook.ai/kits) | 在受内存、功耗、时延、安全约束的硬件上工程实现 | [kits/](kits/README.md) |
+| **BUILD** | [🔥 TinyTorch](https://mlsysbook.ai/tinytorch) | 亲手实现框架 | [tinytorch/](https://linnoff88-dev.github.io/arckhe-ml_book/) |
+| **DEPLOY** | [🔧 Hardware Kits](https://mlsysbook.ai/kits) | 在受内存、功耗、时延、安全约束的硬件上工程实现 | [kits/](https://linnoff88-dev.github.io/arckhe-ml_book/) |
 | **PROVE** | 🏆 AI Olympics | 参与所有赛道的竞技与基准测试 | *Coming 2026* |
 
 **每条路径的学习内容：**
@@ -249,9 +249,9 @@ All contributions go to [Open Collective](https://opencollective.com/mlsysbook),
 
 | 我想… | 前往 |
 |--------------|---------|
-| 修正错别字或改进章节 | [book/docs/CONTRIBUTING.md](book/docs/CONTRIBUTING.md) |
-| 添加 TinyTorch 模块或修复 bug | [tinytorch/CONTRIBUTING.md](tinytorch/CONTRIBUTING.md) |
-| 改进硬件实验 | [kits/README.md](kits/README.md) |
+| 修正错别字或改进章节 | [https://linnoff88-dev.github.io/arckhe-ml_book/](https://linnoff88-dev.github.io/arckhe-ml_book/) |
+| 添加 TinyTorch 模块或修复 bug | [https://linnoff88-dev.github.io/arckhe-ml_book/](https://linnoff88-dev.github.io/arckhe-ml_book/) |
+| 改进硬件实验 | [https://linnoff88-dev.github.io/arckhe-ml_book/](https://linnoff88-dev.github.io/arckhe-ml_book/) |
 | 报告问题 | [GitHub Issues](https://github.com/harvard-edge/cs249r_book/issues) |
 | 提问 | [GitHub Discussions](https://github.com/harvard-edge/cs249r_book/discussions) |
 
@@ -278,8 +278,8 @@ All contributions go to [Open Collective](https://opencollective.com/mlsysbook),
 
 | Component | License | What It Means |
 |-----------|---------|---------------|
-| **Book content** | [CC BY‑NC‑ND 4.0](LICENSE.md) | 在署名、非商业、禁止演绎的前提下自由分发 |
-| **TinyTorch code** | [Apache 2.0](tinytorch/LICENSE) | 自由使用、修改、分发并附带专利保护 |
+| **Book content** | [CC BY‑NC‑ND 4.0](https://linnoff88-dev.github.io/arckhe-ml_book/) | 在署名、非商业、禁止演绎的前提下自由分发 |
+| **TinyTorch code** | [Apache 2.0](https://linnoff88-dev.github.io/arckhe-ml_book/) | 自由使用、修改、分发并附带专利保护 |
 
 教材内容（章节、图表、解释）属于教育资料，应在署名且非商业使用的前提下自由共享。软件框架则是供任何人使用、修改、集成的工具。
 

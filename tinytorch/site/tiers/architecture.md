@@ -5,7 +5,7 @@
 
 ## What You'll Learn
 
-The Architecture tier teaches you how to build the neural network architectures that power modern AI. You'll implement CNNs for computer vision and transformers for language understanding, building on the foundational training infrastructure from the previous tier.
+The Architecture tier teaches you how to build the neural network architectures that power modern AI. You'll implement CNNs for computer vision and transformers for language understanding, building on the https://linnoff88-dev.github.io/arckhe-ml_book/al training infrastructure from the previous tier.
 
 **By the end of this tier, you'll understand:**
 - Why convolutional layers are essential for computer vision
@@ -71,7 +71,7 @@ Each step transforms the data representation:
 
 ### Why Not Merge Them?
 
-Vision and language students have different goals. A computer vision engineer building image classifiers doesn't need tokenization; an NLP engineer building chatbots doesn't need convolutions. Parallel tracks let students focus on their domain while building on shared foundations.
+Vision and language students have different goals. A computer vision engineer building image classifiers doesn't need tokenization; an NLP engineer building chatbots doesn't need convolutions. Parallel tracks let students focus on their domain while building on shared https://linnoff88-dev.github.io/arckhe-ml_book/s.
 
 
 ## Module Details
@@ -241,9 +241,9 @@ tito module start 10_tokenization
 
 **Or explore other tiers:**
 
-- **[ Foundation Tier](foundation)** (Modules 01-08): Mathematical foundations
-- **[ Optimization Tier](optimization)** (Modules 14-19): Production-ready performance
-- **[ Torch Olympics](olympics)** (Module 20): Compete in ML systems challenges
+- **[ Foundation Tier](https://linnoff88-dev.github.io/arckhe-ml_book/)** (Modules 01-08): Mathematical https://linnoff88-dev.github.io/arckhe-ml_book/s
+- **[ Optimization Tier](https://linnoff88-dev.github.io/arckhe-ml_book/)** (Modules 14-19): Production-ready performance
+- **[ Torch Olympics](https://linnoff88-dev.github.io/arckhe-ml_book/)** (Module 20): Compete in ML systems challenges
 
 
-**[← Back to Home](../intro)** • **[Milestone System](../tito/milestones)**
+**[← Back to Home](https://linnoff88-dev.github.io/arckhe-ml_book/)** • **[Milestone System](https://linnoff88-dev.github.io/arckhe-ml_book/)**

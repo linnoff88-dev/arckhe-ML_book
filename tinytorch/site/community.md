@@ -102,7 +102,7 @@ See [TITO CLI Reference](tito/overview.md) for complete command documentation.
 
 Teaching TinyTorch in your classroom?
 
-**See the [Getting Started](getting-started) guide** for:
+**See the [Getting Started](https://linnoff88-dev.github.io/arckhe-ml_book/) guide** for:
 - Complete 30-minute instructor setup
 - NBGrader integration and grading workflows
 - Assignment generation and distribution

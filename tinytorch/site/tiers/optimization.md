@@ -216,7 +216,7 @@ The Optimization tier follows a deliberate pedagogical structure: **Measure → 
 
 ### Model-Level Optimizations (Modules 15-16)
 
-These techniques **change the model itself**—they permanently modify weights and architecture:
+These techniques **change the model itself**—they permanently modify weights and https://linnoff88-dev.github.io/arckhe-ml_book/:
 
 - **Quantization (15)**: Convert FP32 weights to INT8 for 4× compression
 - **Compression (16)**: Prune unnecessary parameters for 2-10× size reduction
@@ -230,7 +230,7 @@ These techniques **change how execution happens** without modifying model weight
 - **Acceleration (17)**: Vectorization exploits SIMD instructions; kernel fusion eliminates memory traffic. These apply to ANY numerical computation.
 - **Memoization (18)**: KV-cache is domain-specific optimization for transformer inference, trading memory for O(n²) → O(n) speedup.
 
-Note the progression: general-purpose optimization (acceleration) comes before domain-specific optimization (KV-cache). This matches the pedagogical principle of teaching foundational concepts before specialized applications.
+Note the progression: general-purpose optimization (acceleration) comes before domain-specific optimization (KV-cache). This matches the pedagogical principle of teaching https://linnoff88-dev.github.io/arckhe-ml_book/al concepts before specialized applications.
 
 ### Why This Order?
 
@@ -284,9 +284,9 @@ tito module start 14_profiling
 
 **Or explore other tiers:**
 
-- **[Foundation Tier](foundation)** (Modules 01-08): Mathematical foundations
-- **[Architecture Tier](architecture)** (Modules 09-13): CNNs and transformers
-- **[ Torch Olympics](olympics)** (Module 20): Final integration challenge
+- **[Foundation Tier](https://linnoff88-dev.github.io/arckhe-ml_book/)** (Modules 01-08): Mathematical https://linnoff88-dev.github.io/arckhe-ml_book/s
+- **[Architecture Tier](https://linnoff88-dev.github.io/arckhe-ml_book/)** (Modules 09-13): CNNs and transformers
+- **[ Torch Olympics](https://linnoff88-dev.github.io/arckhe-ml_book/)** (Module 20): Final integration challenge
 
 
-**[← Back to Home](../intro)** • **[Milestone System](../tito/milestones)**
+**[← Back to Home](https://linnoff88-dev.github.io/arckhe-ml_book/)** • **[Milestone System](https://linnoff88-dev.github.io/arckhe-ml_book/)**
