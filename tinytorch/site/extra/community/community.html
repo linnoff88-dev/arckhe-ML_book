@@ -1,341 +1,35 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Tiny Torch Globe</title>
-  <link rel="icon" href="assets/flame.svg" type="image/svg+xml">
-  <style>
-    body {
-      margin: 0;
-      overflow: hidden;
-      font-family: 'Courier New', Courier, monospace;
-
-      /* Base Paper Color */
-      background-color: #f0f4f8;
-
-      /* Graph Paper Grid Logic */
-      background-image:
-        linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
-        linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px);
-
-      background-size: 20px 20px;
+<!DOCTYPE html> <html lang="en"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
     }
-
-    svg {
-      display: block;
-      width: 100vw;
-      height: 100vh;
-      cursor: grab; /* Indicate draggable */
-    }
-
-    svg:active {
-      cursor: grabbing;
-    }
-
-    .label-box {
-      position: absolute;
-      top: 80px;
-      left: 20px;
-      padding: 15px;
-      background: rgba(255, 255, 255, 0.95);
-      border: 1px solid #333;
-      box-shadow: 4px 4px 0px rgba(0,0,0,0.1);
-      z-index: 10;
-      pointer-events: auto;
-      min-width: 200px;
-      max-width: 280px;
-      max-height: 240px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .label-header {
-      border-bottom: 1px dashed #ccc;
-      padding-bottom: 8px;
-      font-size: 13px;
-      line-height: 1.4;
-    }
-
-    /* Search Input Styling */
-    .search-container {
-      position: relative;
-      width: 100%;
-    }
-
-    .search-input {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 6px;
-      font-family: 'Courier New', Courier, monospace;
-      font-size: 12px;
-      border: 1px solid #ccc;
-      outline: none;
-    }
-
-    .search-input:focus {
-      border-color: #ff6600;
-      background: #fffcf5;
-    }
-
-    .search-results {
-      position: absolute;
-      top: 100%;
-      left: 0;
-      width: 100%;
-      background: white;
-      border: 1px solid #ccc;
-      border-top: none;
-      max-height: 150px;
-      overflow-y: auto;
-      z-index: 20;
-      display: none;
-      box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
-    }
-
-    .search-item {
-      padding: 6px;
-      font-size: 11px;
-      cursor: pointer;
-      border-bottom: 1px solid #eee;
-    }
-
-    .search-item:hover {
-      background-color: #ffe0b2;
-    }
-
-    /* Key / Legend Styling */
-    .legend-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 11px;
-      color: #555;
-    }
-
-    .legend-dot {
-      width: 8px;
-      height: 8px;
-      background-color: #ff6600;
-      border-radius: 50%;
-      display: inline-block;
-      border: 1px solid #ffcc00;
-      box-shadow: 0 0 2px rgba(255, 102, 0, 0.6);
-      flex-shrink: 0;
-    }
-
-    .legend-dot-institution {
-      width: 8px;
-      height: 8px;
-      background-color: #4a90e2;
-      border-radius: 50%;
-      display: inline-block;
-      border: 1px solid #a4c8f0;
-      box-shadow: 0 0 2px rgba(74, 144, 226, 0.6);
-      flex-shrink: 0;
-    }
-
-    /* Toggle Button Styling */
-    .control-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: white;
-      border: 1px solid #555;
-      padding: 4px 8px;
-      font-family: 'Courier New', Courier, monospace;
-      font-size: 11px;
-      cursor: pointer;
-      text-transform: uppercase;
-      transition: all 0.2s;
-      outline: none;
-      width: 100%;
-      justify-content: center;
-    }
-
-    .control-btn:hover {
-      background: #eee;
-      box-shadow: 1px 1px 0px #333;
-      transform: translate(-1px, -1px);
-    }
-
-    .control-btn:active {
-      transform: translate(0, 0);
-      box-shadow: none;
-    }
-
-    /* Pen Styling for the Globe */
-    .globe-outline-circle {
-      fill: #fff; /* White background for the sphere itself */
-      stroke: #333;
-      stroke-width: 2px;
-      pointer-events: none; /* Ensure globe bg doesn't block markers */
-    }
-
-    .graticule {
-      fill: none;
-      stroke: #ccc; /* Light pencil lines for grid */
-      stroke-width: 0.5px;
-      stroke-dasharray: 2,2; /* Dashed lines for technical feel */
-      pointer-events: none;
-    }
-
-    .country {
-      fill: #fff; /* Paper color fill */
-      stroke: #2c3e50; /* Dark ink stroke */
-      stroke-width: 1.2px;
-      stroke-linejoin: round;
-      stroke-linecap: round;
-      pointer-events: none; /* Let events fall through to globe/markers */
-    }
-
-    /* Particle Marker Styling */
-    .marker {
-      stroke: #ffcc00; /* Lighter orange stroke */
-      stroke-width: 1px;
-      fill: #ff6600; /* Bright orange fill */
-      filter: drop-shadow(0 0 4px rgba(255, 102, 0, 0.6)); /* Glow effect */
-      cursor: pointer;
-      transition: r 0.2s ease, fill 0.2s ease;
-      pointer-events: all !important; /* Force events on markers */
-    }
-
-    .marker:hover {
-        fill: #ff9900;
-        stroke: #fff;
-    }
-
-    /* Institution Marker Styling */
-    .institution-marker {
-      cursor: pointer;
-      pointer-events: all !important;
-    }
-
-    .institution-marker:hover {
-      /* transform: scale(1.15) !important; */
-    }
-
-    .institution-building {
-      fill: rgba(255, 255, 255, 0.85);
-      stroke: #4a90e2;
-      stroke-width: 0.8;
-      filter: drop-shadow(0 0 3px rgba(74, 144, 226, 0.4));
-    }
-
-    .building-windows rect {
-      pointer-events: none;
-    }
-
-    /* Tooltip / Mini Modal Styling */
-    .tooltip {
-      position: absolute;
-      background: #fff;
-      border: 1px solid #333;
-      padding: 12px;
-      border-radius: 4px;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.2s;
-      box-shadow: 4px 4px 0px rgba(0,0,0,0.2);
-      font-family: 'Arial', sans-serif; /* Clean font for data */
-      font-size: 13px;
-      min-width: 150px;
-      z-index: 100; /* High z-index to be sure */
-    }
-
-    .tooltip h3 {
-      margin: 0 0 5px 0;
-      font-size: 14px;
-      color: #333;
-      border-bottom: 1px solid #eee;
-      padding-bottom: 5px;
-    }
-
-    .tooltip .info-row {
-      margin: 4px 0;
-      color: #555;
-    }
-
-    .tooltip .highlight {
-      color: #ff6600;
-      font-weight: bold;
-    }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-
-  <!-- Load D3 and TopoJSON -->
-  <script src="https://d3js.org/d3.v7.min.js"></script>
-  <script src="https://unpkg.com/topojson-client@3"></script>
-</head>
-
-<body>
-  <div class="label-box">
-    <div class="label-header">
-      <strong>HELLO WORLD!</strong><br>
-      Tiny Torch Community<br>
-      <small style="color:#777; font-size:10px;">Hover over a node to view user</small>
-    </div>
-
-    <!-- Search UI -->
-    <div class="search-container">
-      <input type="text" id="user-search" class="search-input" placeholder="Search user..." autocomplete="off">
-      <div id="search-dropdown" class="search-results"></div>
-    </div>
-
-    <button id="rotation-toggle" class="control-btn">
-      <span>&#10074;&#10074;</span> Pause Rotation
-    </button>
-
-    <div class="legend-row">
-      <span class="legend-dot"></span>
-      <span id="member-count">0 Members</span>
-    </div>
-    <div class="legend-row">
-      <span class="legend-dot-institution"></span>
-      <span id="institution-count">0 Institutions</span>
-    </div>
-    <div class="legend-row">
-      <span class="legend-dot" style="background-color: #2ecc71; border-color: #27ae60;"></span>
-      <span>Members with Unknown Location</span>
-    </div>
-  </div>
-
-  <!-- Tooltip Container -->
-  <div id="tooltip" class="tooltip"></div>
-
-  <svg id="globe-svg"></svg>
-
-  <script type="module">
-    import { initCloud, updateCloudUsers, animateCloud } from './modules/cloud.js';
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>The Tiny Torch Globe</title> <link rel="icon" href="assets/flame.svg" type="image/svg+xml"> <style>body{margin:0;overflow:hidden;font-family:'Courier New',Courier,monospace;background-color:#f0f4f8;background-image:linear-gradient(90deg,rgba(0,0,0,.05) 1px,transparent 1px),linear-gradient(rgba(0,0,0,.05) 1px,transparent 1px);background-size:20px 20px}svg{display:block;width:100vw;height:100vh;cursor:grab}svg:active{cursor:grabbing}.label-box{position:absolute;top:80px;left:20px;padding:15px;background:rgba(255,255,255,.95);border:1px solid #333;box-shadow:4px 4px 0 rgba(0,0,0,.1);z-index:10;pointer-events:auto;min-width:200px;max-width:280px;max-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}.label-header{border-bottom:1px dashed #ccc;padding-bottom:8px;font-size:13px;line-height:1.4}.search-container{position:relative;width:100%}.search-input{width:100%;box-sizing:border-box;padding:6px;font-family:'Courier New',Courier,monospace;font-size:12px;border:1px solid #ccc;outline:0}.search-input:focus{border-color:#f60;background:#fffcf5}.search-results{position:absolute;top:100%;left:0;width:100%;background:#fff;border:1px solid #ccc;border-top:none;max-height:150px;overflow-y:auto;z-index:20;display:none;box-shadow:2px 2px 5px rgba(0,0,0,.1)}.search-item{padding:6px;font-size:11px;cursor:pointer;border-bottom:1px solid #eee}.search-item:hover{background-color:#ffe0b2}.legend-row{display:flex;align-items:center;gap:8px;font-size:11px;color:#555}.legend-dot{width:8px;height:8px;background-color:#f60;border-radius:50%;display:inline-block;border:1px solid #fc0;box-shadow:0 0 2px rgba(255,102,0,.6);flex-shrink:0}.legend-dot-institution{width:8px;height:8px;background-color:#4a90e2;border-radius:50%;display:inline-block;border:1px solid #a4c8f0;box-shadow:0 0 2px rgba(74,144,226,.6);flex-shrink:0}.control-btn{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #555;padding:4px 8px;font-family:'Courier New',Courier,monospace;font-size:11px;cursor:pointer;text-transform:uppercase;transition:all .2s;outline:0;width:100%;justify-content:center}.control-btn:hover{background:#eee;box-shadow:1px 1px 0 #333;transform:translate(-1px,-1px)}.control-btn:active{transform:translate(0,0);box-shadow:none}.globe-outline-circle{fill:#fff;stroke:#333;stroke-width:2px;pointer-events:none}.graticule{fill:none;stroke:#ccc;stroke-width:.5px;stroke-dasharray:2,2;pointer-events:none}.country{fill:#fff;stroke:#2c3e50;stroke-width:1.2px;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}.marker{stroke:#ffcc00;stroke-width:1px;fill:#ff6600;filter:drop-shadow(0 0 4px rgba(255, 102, 0, .6));cursor:pointer;transition:r .2s ease,fill .2s ease;pointer-events:all!important}.marker:hover{fill:#ff9900;stroke:#fff}.institution-marker{cursor:pointer;pointer-events:all!important}.institution-building{fill:rgba(255,255,255,0.85);stroke:#4a90e2;stroke-width:.8;filter:drop-shadow(0 0 3px rgba(74, 144, 226, .4))}.building-windows rect{pointer-events:none}.tooltip{position:absolute;background:#fff;border:1px solid #333;padding:12px;border-radius:4px;pointer-events:none;opacity:0;transition:opacity .2s;box-shadow:4px 4px 0 rgba(0,0,0,.2);font-family:Arial,sans-serif;font-size:13px;min-width:150px;z-index:100}.tooltip h3{margin:0 0 5px 0;font-size:14px;color:#333;border-bottom:1px solid #eee;padding-bottom:5px}.tooltip .info-row{margin:4px 0;color:#555}.tooltip .highlight{color:#f60;font-weight:700}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <script src="https://d3js.org/d3.v7.min.js"></script> <script src="https://unpkg.com/topojson-client@3"></script> </head> <body> <div class="label-box"> <div class="label-header"> <strong>HELLO WORLD!</strong><br> Tiny Torch Community<br> <small style="color:#777;font-size:10px">Hover over a node to view user</small> </div> <div class="search-container"> <input id="user-search" class="search-input" placeholder="Search user..." autocomplete="off"> <div id="search-dropdown" class="search-results"></div> </div> <button id="rotation-toggle" class="control-btn"> <span>&#10074;&#10074;</span> Pause Rotation </button> <div class="legend-row"> <span class="legend-dot"></span> <span id="member-count">0 Members</span> </div> <div class="legend-row"> <span class="legend-dot-institution"></span> <span id="institution-count">0 Institutions</span> </div> <div class="legend-row"> <span class="legend-dot" style="background-color:#2ecc71;border-color:#27ae60"></span> <span>Members with Unknown Location</span> </div> </div> <div id="tooltip" class="tooltip"></div> <svg id="globe-svg"></svg> <script type="module"> import { initCloud, updateCloudUsers, animateCloud } from './modules/cloud.js';
     import './app.js'; // Keep existing app logic
 
     const width = window.innerWidth;
@@ -731,21 +425,45 @@
        projection.translate([w/2, h/2]).scale(Math.min(w, h) / 2.5);
        center[0] = w/2; center[1] = h/2;
        redraw();
+    }); </script> // Handle Window Resize window.addEventListener('resize', () => { const w = window.innerWidth; const h = window.innerHeight; svg.attr('width', w).attr('height', h); projection.translate([w/2, h/2]).scale(Math.min(w, h) / 2.5); center[0] = w/2; center[1] = h/2; redraw(); });  <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-
-  </script>
-
-    // Handle Window Resize
-    window.addEventListener('resize', () => {
-       const w = window.innerWidth;
-       const h = window.innerHeight;
-       svg.attr('width', w).attr('height', h);
-       projection.translate([w/2, h/2]).scale(Math.min(w, h) / 2.5);
-       center[0] = w/2;
-       center[1] = h/2;
-       redraw();
-    });
-
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

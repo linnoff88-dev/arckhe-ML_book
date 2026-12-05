@@ -1,225 +1,35 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tiny Torch Events</title>
-    <link rel="icon" href="assets/flame.svg" type="image/svg+xml">
-    <style>
-        body {
-            margin: 0;
-            font-family: 'Courier New', Courier, monospace;
-            background-color: #f0f4f8;
-            /* Graph Paper Grid Logic */
-            background-image:
-                linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
-                linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px);
-            background-size: 20px 20px;
-            color: #333;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
+<!DOCTYPE html> <html lang="en"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
         }
-
-        .container {
-            margin-top: 100px; /* Space for menu button */
-            margin-bottom: 50px;
-            width: 95%;
-            max-width: 1200px;
-            background: rgba(255, 255, 255, 0.95);
-            border: 1px solid #333;
-            box-shadow: 8px 8px 0px rgba(0,0,0,0.1);
-            padding: 40px;
-            box-sizing: border-box;
-        }
-
-        h1 {
-            margin-top: 0;
-            border-bottom: 2px dashed #333;
-            padding-bottom: 10px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        .subtitle {
-            color: #ff6600;
-            font-weight: bold;
-            margin-bottom: 30px;
-            font-size: 1.1em;
-        }
-
-        /* Calendar Styles */
-        .calendar {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 1px;
-            background: #ccc; /* Grid lines */
-            border: 1px solid #333;
-        }
-
-        .calendar-header {
-            grid-column: span 7;
-            background: #333;
-            color: #fff;
-            padding: 15px;
-            text-align: center;
-            font-weight: bold;
-            font-size: 1.2em;
-            letter-spacing: 1px;
-            display: flex; /* For buttons */
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .nav-button {
-            background: none;
-            border: none;
-            color: #fff;
-            font-size: 1.5em;
-            cursor: pointer;
-            padding: 0 10px;
-            transition: color 0.2s;
-        }
-
-        .nav-button:hover {
-            color: #ff6600;
-        }
-
-        .day-name {
-            background: #eee;
-            padding: 10px;
-            text-align: center;
-            font-weight: bold;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-        }
-
-        .day {
-            background: #fff;
-            min-height: 100px;
-            padding: 5px;
-            position: relative;
-            transition: background 0.2s;
-            overflow: hidden; /* To prevent event text from spilling */
-        }
-
-        .day:hover {
-            background: #fffcf5;
-        }
-
-        .day-number {
-            font-weight: bold;
-            font-size: 1rem;
-            margin-bottom: 5px;
-            color: #555;
-        }
-
-        .event-marker {
-            display: block;
-            margin-top: 4px;
-            font-size: 0.75rem;
-            background: #ffe0b2;
-            border-left: 3px solid #ff6600;
-            padding: 4px 6px;
-            cursor: pointer;
-            margin-bottom: 2px;
-            font-family: 'Verdana', sans-serif;
-            line-height: 1.2;
-            white-space: nowrap; /* Prevent wrapping in marker */
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .event-marker.historical {
-             background: #e0f7fa;
-             border-left-color: #00bcd4;
-        }
-
-        .event-marker.community {
-             background: #dcedc8;
-             border-left-color: #8bc34a;
-        }
-
-        .other-month {
-            background-color: #f9f9f9;
-            opacity: 0.5;
-        }
-
-        /* Legend */
-        .legend {
-            margin-top: 20px;
-            display: flex;
-            gap: 20px;
-            font-size: 0.8rem;
-            font-family: 'Verdana', sans-serif;
-        }
-
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .legend-color {
-            width: 12px;
-            height: 12px;
-            border-radius: 2px;
-        }
-
-        /* Responsive */
-        @media (max-width: 700px) {
-            .day { min-height: 60px; }
-            .event-marker { font-size: 0.6rem; padding: 2px; }
-            .day-name { font-size: 0.6rem; padding: 5px; }
-        }
-    </style>
-</head>
-<body>
-
-    <div class="container">
-        <h1>Events Schedule</h1>
-        <div class="subtitle">COMMUNITY GATHERINGS & AI MILESTONES</div>
-
-        <div class="calendar">
-            <div class="calendar-header">
-                <button id="prevMonth" class="nav-button">&lt;</button>
-                <span id="currentMonthYear"></span>
-                <button id="nextMonth" class="nav-button">&gt;</button>
-            </div>
-
-            <div class="day-name">SUN</div>
-            <div class="day-name">MON</div>
-            <div class="day-name">TUE</div>
-            <div class="day-name">WED</div>
-            <div class="day-name">THU</div>
-            <div class="day-name">FRI</div>
-            <div class="day-name">SAT</div>
-
-            <div id="calendar-body" style="display: contents;">
-                <!-- Days will be generated by JavaScript -->
-            </div>
-        </div>
-
-        <div class="legend">
-            <div class="legend-item">
-                <div class="legend-color" style="background: #ff6600;"></div>
-                <span>General Events</span>
-            </div>
-            <div class="legend-item">
-                <div class="legend-color" style="background: #00bcd4;"></div>
-                <span>Historical Dates</span>
-            </div>
-            <div class="legend-item">
-                <div class="legend-color" style="background: #8bc34a;"></div>
-                <span>Community</span>
-            </div>
-        </div>
-    </div>
-
-    <script type="module" src="app.js"></script>
-    <script>
-        const monthNames = ["January", "February", "March", "April", "May", "June",
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Tiny Torch Events</title> <link rel="icon" href="assets/flame.svg" type="image/svg+xml"> <style>body{margin:0;font-family:'Courier New',Courier,monospace;background-color:#f0f4f8;background-image:linear-gradient(90deg,rgba(0,0,0,.05) 1px,transparent 1px),linear-gradient(rgba(0,0,0,.05) 1px,transparent 1px);background-size:20px 20px;color:#333;display:flex;flex-direction:column;align-items:center;min-height:100vh}.container{margin-top:100px;margin-bottom:50px;width:95%;max-width:1200px;background:rgba(255,255,255,.95);border:1px solid #333;box-shadow:8px 8px 0 rgba(0,0,0,.1);padding:40px;box-sizing:border-box}h1{margin-top:0;border-bottom:2px dashed #333;padding-bottom:10px;text-transform:uppercase;letter-spacing:2px}.subtitle{color:#f60;font-weight:700;margin-bottom:30px;font-size:1.1em}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:#ccc;border:1px solid #333}.calendar-header{grid-column:span 7;background:#333;color:#fff;padding:15px;text-align:center;font-weight:700;font-size:1.2em;letter-spacing:1px;display:flex;justify-content:space-between;align-items:center}.nav-button{background:0 0;border:none;color:#fff;font-size:1.5em;cursor:pointer;padding:0 10px;transition:color .2s}.nav-button:hover{color:#f60}.day-name{background:#eee;padding:10px;text-align:center;font-weight:700;font-size:.8rem;text-transform:uppercase}.day{background:#fff;min-height:100px;padding:5px;position:relative;transition:background .2s;overflow:hidden}.day:hover{background:#fffcf5}.day-number{font-weight:700;font-size:1rem;margin-bottom:5px;color:#555}.event-marker{display:block;margin-top:4px;font-size:.75rem;background:#ffe0b2;border-left:3px solid #f60;padding:4px 6px;cursor:pointer;margin-bottom:2px;font-family:Verdana,sans-serif;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.event-marker.historical{background:#e0f7fa;border-left-color:#00bcd4}.event-marker.community{background:#dcedc8;border-left-color:#8bc34a}.other-month{background-color:#f9f9f9;opacity:.5}.legend{margin-top:20px;display:flex;gap:20px;font-size:.8rem;font-family:Verdana,sans-serif}.legend-item{display:flex;align-items:center;gap:8px}.legend-color{width:12px;height:12px;border-radius:2px}@media (max-width:700px){.day{min-height:60px}.event-marker{font-size:.6rem;padding:2px}.day-name{font-size:.6rem;padding:5px}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <div class="container"> <h1>Events Schedule</h1> <div class="subtitle">COMMUNITY GATHERINGS & AI MILESTONES</div> <div class="calendar"> <div class="calendar-header"> <button id="prevMonth" class="nav-button">&lt;</button> <span id="currentMonthYear"></span> <button id="nextMonth" class="nav-button">&gt;</button> </div> <div class="day-name">SUN</div> <div class="day-name">MON</div> <div class="day-name">TUE</div> <div class="day-name">WED</div> <div class="day-name">THU</div> <div class="day-name">FRI</div> <div class="day-name">SAT</div> <div id="calendar-body" style="display:contents"> </div> </div> <div class="legend"> <div class="legend-item"> <div class="legend-color" style="background:#f60"></div> <span>General Events</span> </div> <div class="legend-item"> <div class="legend-color" style="background:#00bcd4"></div> <span>Historical Dates</span> </div> <div class="legend-item"> <div class="legend-color" style="background:#8bc34a"></div> <span>Community</span> </div> </div> </div> <script type="module" src="app.js"></script> <script> const monthNames = ["January", "February", "March", "April", "May", "June",
             "July", "August", "September", "October", "November", "December"];
 
         const allEvents = [
@@ -327,8 +137,45 @@
 
         // Event listeners for navigation buttons
         document.getElementById('prevMonth').addEventListener('click', () => changeMonth(-1));
-        document.getElementById('nextMonth').addEventListener('click', () => changeMonth(1));
-
-    </script>
-</body>
-</html>
+        document.getElementById('nextMonth').addEventListener('click', () => changeMonth(1)); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
